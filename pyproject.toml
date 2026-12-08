@@ -1,39 +1,35 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
 name = "speedtest-cli-ng"
-description = "Next generation CLI for testing internet bandwidth using speedtest.net"
-keywords = ["speedtest", "speedtest.net", "bandwidth", "internet", "cli"]
-license = "Apache-2.0"
 version = "1.2.0"
-requires-python = ">=3.14"
-authors = [{ name = "Michał Korczak" }]
-license-files = ["LICENSE", "NOTICE"]
+description = "Next generation CLI for testing internet bandwidth using speedtest.net"
 readme = "README.md"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Michał Korczak" }]
+keywords = ["bandwidth", "cli", "internet", "speedtest", "speedtest.net"]
 classifiers = [
-    "Development Status :: 5 - Production/Stable",
-    "Environment :: Console",
-    "Intended Audience :: Developers",
-    "Intended Audience :: System Administrators",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.14",
-    "Programming Language :: Python :: 3.15",
-    "Topic :: Internet :: WWW/HTTP",
-    "Topic :: System :: Networking",
-    "Topic :: Terminals",
-    "Topic :: Utilities",
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Internet :: WWW/HTTP",
+  "Topic :: System :: Networking",
+  "Topic :: Terminals",
+  "Topic :: Utilities",
 ]
 dependencies = [
-    "httpx2>=2.12.0,<3",
-    "rich>=15.0.0,<16",
+  "httpx2>=2.12.0,<3",
+  "rich>=15.0.0,<16",
 ]
 
 [project.urls]
 Homepage = "https://github.com/Omikorin/speedtest-cli"
-Source = "https://github.com/Omikorin/speedtest-cli"
 Issues = "https://github.com/Omikorin/speedtest-cli/issues"
+Source = "https://github.com/Omikorin/speedtest-cli"
 
 [project.scripts]
 speedtest = "speedtest.__main__:main"
@@ -42,33 +38,33 @@ speedtest-cli-ng = "speedtest.__main__:main"
 
 [dependency-groups]
 dev = [
-    # Tests
-    "pytest>=9.1.1,<10",
-    "pytest-cov>=7.1.0,<8",
-    # Linting
-    "ruff>=0.16.4,<1",
-    "ty>=0.0.73,<1",
+  # Tests
+  "pytest>=9.1.1,<10",
+  "pytest-cov>=7.1.0,<8",
+  # Linting
+  "ruff>=0.16.4,<1",
+  "ty>=0.0.73,<1",
 ]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.sdist]
 exclude = [
-    ".github",
-    ".python-version",
-    "renovate.json5",
+  ".github",
+  ".python-version",
+  "renovate.json5",
 ]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/speedtest"]
 
-[tool.uv]
-required-version = ">=0.13.0"
-exclude-newer = "7 days"
-
-[[tool.uv.index]]
-name = "testpypi"
-url = "https://test.pypi.org/simple/"
-publish-url = "https://test.pypi.org/legacy/"
-explicit = true
+[tool.pytest]
+# Automatically show extra test info, fail if coverage drops, and output a terminal coverage report
+addopts = ["-v", "--cov=speedtest", "--cov-branch", "--cov-report=term-missing"]
+minversion = "9.0"
+testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
@@ -76,16 +72,16 @@ src = ["speedtest", "tests"]
 
 [tool.ruff.lint]
 extend-select = [
-    "ANN", # flake8 annotations
-    "B",   # flake8 bugbear
-    "PYI", # flake8 pyi
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "N",   # pep8 naming
-    "UP",  # pyupgrade
-    "RUF", # ruff-specific rules
+  "ANN",  # flake8 annotations
+  "B",  # flake8 bugbear
+  "PYI",  # flake8 pyi
+  "E",  # pycodestyle errors
+  "W",  # pycodestyle warnings
+  "F",  # pyflakes
+  "I",  # isort
+  "N",  # pep8 naming
+  "UP",  # pyupgrade
+  "RUF",  # ruff-specific rules
 ]
 preview = true
 ignore = []
@@ -99,8 +95,12 @@ indent-style = "space"
 missing-type-argument = "error"
 possibly-unresolved-reference = "warn"
 
-[tool.pytest]
-minversion = "9.0"
-# Automatically show extra test info, fail if coverage drops, and output a terminal coverage report
-addopts = ["-v", "--cov=speedtest", "--cov-branch", "--cov-report=term-missing"]
-testpaths = ["tests"]
+[tool.uv]
+required-version = ">=0.13.0"
+exclude-newer = "7 days"
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true
