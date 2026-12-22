@@ -32,7 +32,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/python-jsonschema/check-jsonschema"
-rev = "a76b92851fc9eede9f9bc4073eb55202f34eb0df"  # frozen: 0.39.0
+rev = "5cd68003238a7d47422b94d96a5fa492667cc92c"  # frozen: 0.40.0
 hooks = [
   { id = "check-github-workflows" },
   { id = "check-renovate", additional_dependencies = ['json5'] },
@@ -41,21 +41,21 @@ hooks = [
 # zizmor detects security vulnerabilities in GitHub Actions workflows
 [[repos]]
 repo = "https://github.com/zizmorcore/zizmor-pre-commit"
-rev = "06a39750ec31860bb44f2acf67182c40016cd1e7"  # frozen: v1.32.0
+rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8"  # frozen: v1.33.1
 hooks = [
   { id = "zizmor", args = ["--no-progress", "--fix"] },
 ]
 
 [[repos]]
 repo = "https://github.com/astral-sh/uv-pre-commit"
-rev = "b9d5257d60a86c20fd9a3919d548e08ba5ab905b"  # frozen: 0.13.8
+rev = "2eebb15a678f00f4bbce9fd2eea72aa5213b3dbd"  # frozen: 0.13.15
 hooks = [
   { id = "uv-lock" },
 ]
 
 [[repos]]
 repo = "https://github.com/astral-sh/ruff-pre-commit"
-rev = "ef6cf06c079dd6b299dfc720b0f14400c9d168e1"  # frozen: v0.17.5
+rev = "38633d9dcfcefeec97cfd6ca7d3466f08dd696d4"  # frozen: v0.17.7
 hooks = [
   { id = "ruff-check", args = ["--fix", "--exit-non-zero-on-fix"] },
   { id = "ruff-format", types_or = ["python", "pyi", "jupyter", "markdown"] },
@@ -63,7 +63,7 @@ hooks = [
 
 [[repos]]
 repo = "https://github.com/astral-sh/ty-pre-commit"
-rev = "d598b95ef3cba3cf3a31c40620c3481ae978e4eb"  # frozen: v0.0.104
+rev = "ea59141dc67af79cd17c920e5f145b706af5442e"  # frozen: v1.4.0
 hooks = [
   { id = "ty" },
 ]
