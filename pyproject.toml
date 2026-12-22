@@ -1,6 +1,6 @@
 [project]
 name = "speedtest-cli-ng"
-version = "1.2.0"
+version = "1.2.1"
 description = "Next generation CLI for testing internet bandwidth using speedtest.net"
 readme = "README.md"
 requires-python = ">=3.14"
