@@ -17,12 +17,17 @@ on:
 
 permissions: {}
 
+# Never cancel: stopping a publish halfway could leave a version partly uploaded
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: read # Checkout
     steps:
       # Otherwise every publish job is skipped and the run ends green with nothing published
       - name: Refuse a PyPI release outside a tag
@@ -72,8 +77,8 @@ jobs:
     environment:
       name: testpypi
     permissions:
-      id-token: write
-      contents: read
+      id-token: write # Trusted publishing: exchanged for a short-lived TestPyPI token
+      contents: read # Checkout
     steps:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -101,8 +106,8 @@ jobs:
     environment:
       name: pypi
     permissions:
-      id-token: write
-      contents: read
+      id-token: write # Trusted publishing: exchanged for a short-lived PyPI token
+      contents: read # Checkout
     steps:
       - name: Checkout branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
