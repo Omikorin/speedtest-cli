@@ -42,8 +42,8 @@ dev = [
   "pytest>=9.2.0,<10",
   "pytest-cov>=7.1.0,<8",
   # Linting
-  "ruff>=0.17.7,<1",
-  "ty>=1.4.0,<2",
+  "ruff>=0.17.8,<1",
+  "ty>=1.5.0,<2",
 ]
 
 [build-system]
