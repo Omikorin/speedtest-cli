@@ -54,6 +54,7 @@ build-backend = "hatchling.build"
 exclude = [
   ".github",
   ".python-version",
+  "prek.toml",
   "renovate.json5",
 ]
 
